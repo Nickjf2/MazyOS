@@ -69,7 +69,7 @@ export const exterior = {
   limites: {
     titulo: "O que costuma ser possível a distância — e o que não é",
     nota:
-      "O enquadramento abaixo é geral e indica tendências. Cada procedimento tem exigências próprias, e a análise do caso é o que define o caminho.",
+      "O enquadramento acima é geral e indica tendências. Cada procedimento tem exigências próprias, e a análise do caso é o que define o caminho. Uma observação prática: a procuração lavrada em consulado brasileiro é ato de autoridade brasileira e, em regra, dispensa apostilamento e tradução juramentada — o que costuma simplificar bastante o caminho.",
     possivel: {
       titulo: "Costuma ser possível sem viajar",
       itens: [
@@ -84,8 +84,8 @@ export const exterior = {
     exige: {
       titulo: "Costuma exigir providência presencial ou consular",
       itens: [
-        "Outorga de procuração, que em regra passa por consulado ou notário local",
-        "Apostilamento de documentos emitidos no exterior",
+        "Outorga de procuração, em consulado brasileiro ou perante notário local",
+        "Apostilamento, quando o documento vem de notário estrangeiro",
         "Tradução juramentada de documentos em língua estrangeira",
         "Atos que a legislação reserva à presença pessoal do interessado",
         "Situações em que o juízo determina comparecimento",
@@ -126,11 +126,15 @@ export const exterior = {
     },
     {
       q: "Preciso viajar ao Brasil para resolver questões jurídicas?",
-      a: "Nem sempre. Boa parte dos procedimentos pode ser conduzida por representação. Alguns atos, porém, exigem providência presencial ou consular — a outorga da procuração, por exemplo, costuma ser feita em consulado brasileiro ou perante notário local, com apostilamento. A análise inicial indica em qual situação o seu caso se enquadra.",
+      a: "Nem sempre. Boa parte dos procedimentos pode ser conduzida por representação. A outorga da procuração, porém, costuma exigir uma providência presencial, e existem dois caminhos com exigências diferentes: lavrada em consulado brasileiro, é ato de autoridade brasileira e em regra dispensa apostilamento e tradução; lavrada perante notário local, costuma depender de apostila, quando o país é signatário da Convenção da Haia, e de tradução juramentada. A análise inicial indica qual caminho se aplica ao seu caso.",
     },
     {
       q: "Como funciona o atendimento jurídico online?",
       a: "O primeiro contato acontece por WhatsApp, e-mail ou formulário. As conversas podem ser feitas por videochamada, em horário combinado considerando o fuso de onde você está. O acompanhamento do andamento é feito por escrito, pelos canais ajustados com você.",
+    },
+    {
+      q: "A procuração tem prazo de validade?",
+      a: "Depende do procedimento. No divórcio consensual por escritura pública, a Resolução nº 35/2007 do Conselho Nacional de Justiça exige procuração pública com poderes especiais e prazo de validade de trinta dias. Esse ponto merece atenção de quem mora fora: entre lavrar a procuração no consulado e o documento chegar ao Brasil, o prazo pode se esgotar. Por isso o momento de outorgar a procuração costuma ser combinado junto com o andamento do procedimento.",
     },
     {
       q: "Posso nomear um representante no Brasil por procuração?",
