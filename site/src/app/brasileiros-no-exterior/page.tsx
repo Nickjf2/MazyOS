@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Check, Minus, ArrowRight, Mail, MapPin, Clock } from "lucide-react";
+import {
+  Check,
+  Minus,
+  ArrowRight,
+  Mail,
+  MapPin,
+  Clock,
+  ScrollText,
+  HeartHandshake,
+  Home,
+  FileSignature,
+  AlertCircle,
+} from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema, breadcrumbSchema, legalServiceSchema } from "@/lib/schema";
 import { site, team } from "@/lib/site";
@@ -14,6 +26,9 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { HowItWorksSteps } from "@/components/ui/HowItWorksSteps";
 import { TeamCard } from "@/components/ui/TeamCard";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { TrustStrip } from "@/components/ui/TrustStrip";
+import { CTABand } from "@/components/ui/CTABand";
+import { DocumentChecklist } from "@/components/ui/DocumentChecklist";
 import { LeadFormExterior } from "@/components/forms/LeadFormExterior";
 
 const AREA = "brasileiros-no-exterior";
@@ -35,7 +50,20 @@ const crumbs = [
 ];
 
 export default function BrasileirosNoExteriorPage() {
-  const { hero, apresentacao, areas, limites, etapas, faqs } = exterior;
+  const {
+    hero,
+    apresentacao,
+    areas,
+    limites,
+    destaqueProcuracao,
+    documentos,
+    ctaFinal,
+    etapas,
+    faqs,
+  } = exterior;
+
+  // Mapa de ícones: o conteúdo guarda o nome, o layout resolve o componente.
+  const icones = { ScrollText, HeartHandshake, Home, FileSignature } as const;
 
   return (
     <>
@@ -111,6 +139,8 @@ export default function BrasileirosNoExteriorPage() {
         </div>
       </section>
 
+      <TrustStrip />
+
       {/* APRESENTAÇÃO — texto corrido, sem caixas */}
       <section className="section">
         <div className="container-site mx-auto max-w-3xl">
@@ -132,38 +162,37 @@ export default function BrasileirosNoExteriorPage() {
             title="Em que o escritório pode ajudar"
             subtitle="Demandas relacionadas à legislação brasileira, conduzidas a partir de Juiz de Fora."
           />
-          <ol className="mx-auto max-w-4xl">
-            {areas.map((area, i) => (
-              <li
-                key={area.titulo}
-                className="grid gap-x-7 gap-y-3 border-t border-line py-8 sm:grid-cols-[auto_1fr] sm:py-9"
-              >
-                <span
-                  className="font-serif text-2xl leading-none text-brand-gold sm:pt-1"
-                  aria-hidden
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+            {areas.map((area) => {
+              const Icone = icones[area.icone as keyof typeof icones];
+              return (
+                <div
+                  key={area.titulo}
+                  className="flex flex-col rounded-card border border-line bg-white p-7 shadow-card"
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-serif text-xl text-navy sm:text-2xl">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-soft">
+                    <Icone className="h-5 w-5 text-brand-gold" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 font-serif text-xl text-navy">
                     {area.titulo}
                   </h3>
-                  <p className="mt-3 max-w-[62ch] leading-relaxed text-muted">
+                  <div className="gold-rule mt-3" />
+                  <p className="mt-4 flex-1 leading-relaxed text-muted">
                     {area.texto}
                   </p>
                   {"href" in area && area.href ? (
                     <Link
                       href={area.href}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-brand-gold"
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-brand-gold"
                     >
                       {area.hrefLabel}
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
                   ) : null}
                 </div>
-              </li>
-            ))}
-          </ol>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -206,6 +235,32 @@ export default function BrasileirosNoExteriorPage() {
         </div>
       </section>
 
+      {/* PROCURAÇÃO — o passo que define o calendário de quem mora fora */}
+      <section className="section bg-succession-soft">
+        <div className="container-site mx-auto max-w-4xl">
+          <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
+            <AlertCircle className="h-4 w-4" aria-hidden />
+            {destaqueProcuracao.eyebrow}
+          </p>
+          <h2 className="mt-4 text-3xl sm:text-4xl">
+            {destaqueProcuracao.titulo}
+          </h2>
+          <div className="gold-rule mt-5" />
+          <p className="lede mt-5">{destaqueProcuracao.texto}</p>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {destaqueProcuracao.itens.map((item) => (
+              <div
+                key={item.titulo}
+                className="rounded-card border border-line bg-white p-6"
+              >
+                <h3 className="font-serif text-lg text-navy">{item.titulo}</h3>
+                <p className="mt-2.5 leading-relaxed text-muted">{item.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* COMO FUNCIONA */}
       <section className="section bg-navy">
         <div className="container-site">
@@ -215,6 +270,17 @@ export default function BrasileirosNoExteriorPage() {
             inverted
           />
           <HowItWorksSteps steps={[...etapas]} />
+        </div>
+      </section>
+
+      {/* DOCUMENTOS */}
+      <section className="section">
+        <div className="container-site">
+          <DocumentChecklist
+            title={documentos.titulo}
+            items={[...documentos.itens]}
+            note={documentos.nota}
+          />
         </div>
       </section>
 
@@ -303,6 +369,15 @@ export default function BrasileirosNoExteriorPage() {
           <LeadFormExterior />
         </div>
       </section>
+
+      <CTABand
+        title={ctaFinal.titulo}
+        text={ctaFinal.texto}
+        context={AREA}
+        practiceArea={AREA}
+        pageType={PAGE_TYPE}
+        ctaLabel={ctaFinal.ctaLabel}
+      />
     </>
   );
 }

@@ -36,6 +36,7 @@ export const exterior = {
    */
   areas: [
     {
+      icone: "ScrollText",
       titulo: "Inventários e heranças",
       texto:
         "Abertura e condução de inventário no Brasil, partilha de bens, regularização de imóveis que seguem em nome de quem faleceu e sobrepartilha de bens encontrados depois. Também o planejamento sucessório de quem tem patrimônio no Brasil e família fora.",
@@ -43,6 +44,7 @@ export const exterior = {
       hrefLabel: "Ver a página de Inventário e Sucessões",
     },
     {
+      icone: "HeartHandshake",
       titulo: "Divórcio e Direito de Família",
       texto:
         "Divórcio de brasileiros quando um dos cônjuges ou ambos residem fora, partilha de bens situados no Brasil, guarda, convivência e alimentos. Também a averbação, no registro civil brasileiro, de decisões que precisam produzir efeito aqui.",
@@ -50,11 +52,13 @@ export const exterior = {
       hrefLabel: "Ver a página de Direito de Família",
     },
     {
+      icone: "Home",
       titulo: "Imóveis e patrimônio no Brasil",
       texto:
         "Questões relacionadas a imóveis, contratos e patrimônio localizados no Brasil: regularização documental, pendências de registro, situações de condomínio entre herdeiros e providências necessárias para venda ou transferência.",
     },
     {
+      icone: "FileSignature",
       titulo: "Procurações e representação",
       texto:
         "Orientação sobre o instrumento de representação adequado a cada procedimento, os requisitos de validade no Brasil e o caminho de consularização ou apostilamento conforme o país de residência.",
@@ -91,6 +95,49 @@ export const exterior = {
         "Situações em que o juízo determina comparecimento",
       ],
     },
+  },
+
+  /** Bloco em evidência. A procuração é o que trava a maioria dos casos. */
+  destaqueProcuracao: {
+    eyebrow: "Atenção ao prazo",
+    titulo: "A procuração costuma ser o passo que define o calendário",
+    texto:
+      "No divórcio consensual por escritura pública, a Resolução nº 35/2007 do Conselho Nacional de Justiça exige procuração pública com poderes especiais e prazo de validade de trinta dias. Entre lavrar o documento no consulado e ele chegar ao Brasil, esse prazo pode se esgotar.",
+    itens: [
+      {
+        titulo: "Pelo consulado brasileiro",
+        texto:
+          "É ato de autoridade brasileira. Em regra dispensa apostilamento e tradução juramentada.",
+      },
+      {
+        titulo: "Por notário local",
+        texto:
+          "Costuma exigir apostila, quando o país é signatário da Convenção da Haia, e tradução juramentada.",
+      },
+    ],
+  },
+
+  /** Documentos que costumam ser pedidos. Mesmo padrão das páginas de área. */
+  documentos: {
+    titulo: "Documentos que costumam ser necessários",
+    nota:
+      "Você não precisa reunir tudo antes do primeiro contato. Um relato inicial já permite orientar os primeiros passos.",
+    itens: [
+      "Documento de identidade brasileiro, mesmo que vencido",
+      "CPF",
+      "Comprovante de residência no país onde mora",
+      "Certidão de casamento, nos casos de família",
+      "Certidão de óbito, nos casos de inventário",
+      "Documentos dos bens situados no Brasil",
+      "Procuração, quando já houver sido outorgada",
+    ],
+  },
+
+  ctaFinal: {
+    titulo: "A distância não precisa ser o que trava a sua situação no Brasil",
+    texto:
+      "Conte brevemente o que precisa resolver. A equipe retorna orientando sobre os próximos passos e sobre o que pode ser conduzido sem viagem.",
+    ctaLabel: "Falar com o escritório",
   },
 
   etapas: [
