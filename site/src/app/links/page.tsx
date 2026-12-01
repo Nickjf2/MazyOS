@@ -5,6 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { links } from "@/content/links";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { InstagramLinks } from "@/components/ui/InstagramLinks";
 
 export const metadata: Metadata = pageMeta({
   title: `${site.name} | Links`,
@@ -22,25 +23,30 @@ export default function LinksPage() {
   const itens = links.itens.filter((i) => i.url);
 
   return (
-    <main className="flex min-h-screen flex-col bg-soft px-5 py-10 sm:py-14">
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
-        <header className="text-center">
-          <Image
-            src={site.logo}
-            alt={site.name}
-            width={444}
-            height={120}
-            priority
-            className="mx-auto h-12 w-auto sm:h-14"
-          />
+    <main className="flex min-h-screen flex-col bg-soft">
+      {/* Faixa navy com a logo em branco. A versão colorida é azul-marinho
+          sobre fundo branco sólido, então sobre o fundo claro da página ela
+          aparecia como um retângulo recortado. */}
+      <div className="bg-navy px-5 pb-20 pt-10 text-center sm:pt-12">
+        <Image
+          src="/logo-horizontal-branco.png"
+          alt={site.name}
+          width={444}
+          height={120}
+          priority
+          className="mx-auto h-12 w-auto sm:h-14"
+        />
+      </div>
 
-          <div className="relative mx-auto mt-7 h-28 w-28 overflow-hidden rounded-full ring-4 ring-white shadow-card sm:h-32 sm:w-32">
+      <div className="mx-auto -mt-16 flex w-full max-w-md flex-1 flex-col px-5 pb-10 sm:pb-14">
+        <header className="text-center">
+          <div className="relative mx-auto h-32 w-32 overflow-hidden rounded-full shadow-xl ring-[5px] ring-soft sm:h-36 sm:w-36">
             <Image
               src="/equipe/congresso-tratadas/equipe-duas-congresso.jpg"
               alt="Dra. Flávia Vieira Machado e Dra. Marina de Assis Siqueira Brinati"
               fill
               priority
-              sizes="128px"
+              sizes="144px"
               className="object-cover object-[46%_22%]"
             />
           </div>
@@ -61,6 +67,8 @@ export default function LinksPage() {
             <LinkButton key={item.id} item={item} />
           ))}
         </nav>
+
+        <InstagramLinks />
 
         <footer className="mt-12 text-center">
           <p className="text-xs leading-relaxed text-muted">

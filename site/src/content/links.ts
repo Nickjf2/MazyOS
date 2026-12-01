@@ -28,6 +28,22 @@ export const links = {
   descricao:
     "Direito da Saúde, Família, Sucessões, Direito da Mulher, Direitos LGBTQIAPN+ e Mediação. Atendimento presencial e online.",
 
+  /**
+   * Instagram. Bloco próprio no fim da página, com a cor da rede — é o
+   * destino mais buscado por quem chega pelo link da bio.
+   *
+   * Perfil com handle vazio não é renderizado: o do escritório entra assim
+   * que o @ for confirmado.
+   */
+  instagram: {
+    titulo: "Acompanhe nas redes",
+    perfis: [
+      { nome: "Dra. Flávia Machado", handle: "flaviamachado19", id: "ig_flavia" },
+      { nome: "Dra. Marina Brinati", handle: "marinabrinati", id: "ig_marina" },
+      { nome: "Flávia Machado Advogados", handle: "", id: "ig_escritorio" },
+    ],
+  },
+
   itens: [
     {
       label: "Site do escritório",
@@ -52,31 +68,6 @@ export const links = {
       tipo: "whatsapp",
       icone: "MessageCircle",
       id: "whatsapp_marina",
-    },
-    // ─────────────────────────────────────────────────────────────────
-    // Instagram. Preencher a url com o endereço completo do perfil.
-    // Enquanto estiver vazia, o botão não aparece na página.
-    // ─────────────────────────────────────────────────────────────────
-    {
-      label: "Instagram do escritório",
-      url: "",
-      tipo: "social",
-      icone: "Instagram",
-      id: "instagram_escritorio",
-    },
-    {
-      label: "Instagram — Dra. Flávia",
-      url: "",
-      tipo: "social",
-      icone: "Instagram",
-      id: "instagram_flavia",
-    },
-    {
-      label: "Instagram — Dra. Marina",
-      url: "",
-      tipo: "social",
-      icone: "Instagram",
-      id: "instagram_marina",
     },
     {
       label: "Avaliar no Google",
