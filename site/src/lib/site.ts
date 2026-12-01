@@ -34,7 +34,10 @@ export const site = {
     whatsappDisplay: "(32) 98457-5885",
     email: "marinabrinati@hotmail.com",
   },
-  instagram: "https://instagram.com/flaviamachadoadvocacia", // confirmar handle
+  // Confirmado pelo escritório em 01/12/2026. O valor anterior
+  // ("flaviamachadoadvocacia") tinha as palavras invertidas e estava errado —
+  // nunca chegou a ser usado em link nenhum.
+  instagram: "https://instagram.com/advocaciaflaviamachado",
   address: {
     street: "Av. Barão do Rio Branco, 2555 - sala 1305",
     district: "Centro",

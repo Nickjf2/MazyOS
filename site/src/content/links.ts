@@ -40,7 +40,11 @@ export const links = {
     perfis: [
       { nome: "Dra. Flávia Machado", handle: "flaviamachado19", id: "ig_flavia" },
       { nome: "Dra. Marina Brinati", handle: "marinabrinati", id: "ig_marina" },
-      { nome: "Flávia Machado Advogados", handle: "", id: "ig_escritorio" },
+      {
+        nome: "Flávia Machado Advogados",
+        handle: "advocaciaflaviamachado",
+        id: "ig_escritorio",
+      },
     ],
   },
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram } from "lucide-react";
 import { site, team, mainNav } from "@/lib/site";
 import { EmailLink } from "@/components/ui/EmailLink";
 
@@ -50,6 +50,17 @@ export function Footer() {
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-gold" />
               <span>{site.addressFull}</span>
+            </li>
+            <li>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-brand-gold"
+              >
+                <Instagram className="h-4 w-4 shrink-0 text-brand-gold" />
+                <span>@advocaciaflaviamachado</span>
+              </a>
             </li>
             {[site.flavia, site.marina].map((adv) => (
               <li key={adv.email} className="pt-1">
