@@ -18,7 +18,10 @@ type EventName =
   | "email_click"
   | "form_start"
   | "generate_lead"
-  | "faq_open";
+  | "faq_open"
+  // Clique em link de saída na página /links. Fica fora do mapa de conversões
+  // de propósito: visita a Instagram ou ao site não é lead.
+  | "link_click";
 
 interface EventParams {
   practice_area?: string;

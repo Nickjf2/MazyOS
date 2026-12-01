@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
-import { HideOnLanding } from "@/components/layout/HideOnLanding";
+import { HideOnLanding, HideOnBare } from "@/components/layout/HideOnLanding";
 import { SchemaMarkup } from "@/components/tracking/SchemaMarkup";
 import { Analytics } from "@/components/tracking/Analytics";
 import { CookieConsent } from "@/components/tracking/CookieConsent";
@@ -64,8 +64,12 @@ export default function RootLayout({
           <Header />
         </HideOnLanding>
         <main>{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+        <HideOnBare>
+          <Footer />
+        </HideOnBare>
+        <HideOnBare>
+          <WhatsAppFloat />
+        </HideOnBare>
         <CookieConsent />
       </body>
     </html>
