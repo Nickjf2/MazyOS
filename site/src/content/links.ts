@@ -32,13 +32,15 @@ export const links = {
    * Instagram. Bloco próprio no fim da página, com a cor da rede — é o
    * destino mais buscado por quem chega pelo link da bio.
    *
-   * Perfil com handle vazio não é renderizado: o do escritório entra assim
-   * que o @ for confirmado.
+   * O perfil pessoal da Dra. Flávia (@flaviamachado19) saiu daqui a pedido
+   * dela em 02/12/2026. É conta pessoal, não canal do escritório — não
+   * recolocar. O institucional (@advocaciaflaviamachado) cobre esse papel.
+   *
+   * Perfil com handle vazio não é renderizado.
    */
   instagram: {
     titulo: "Acompanhe nas redes",
     perfis: [
-      { nome: "Dra. Flávia Machado", handle: "flaviamachado19", id: "ig_flavia" },
       { nome: "Dra. Marina Brinati", handle: "marinabrinati", id: "ig_marina" },
       {
         nome: "Flávia Machado Advogados",
