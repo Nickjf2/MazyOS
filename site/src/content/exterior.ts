@@ -2,12 +2,17 @@
 //
 // Separado do layout de propósito: alterar texto aqui não exige mexer em JSX.
 //
+// Revisão da Dra. Flávia aplicada em 07/12/2026 (PDF "Considerações site").
+// O texto desta página é dela — não reescrever por estilo. Saíram nessa
+// revisão: a coluna "costuma exigir providência presencial", o bloco de
+// destaque sobre o prazo da procuração, a lista de documentos e a faixa de
+// CTA final (repetia a seção de contato).
+//
 // Regras que valem para todo este arquivo:
 //  - O escritório atua no ordenamento jurídico brasileiro. Em nenhum lugar
 //    afirmar consultoria sobre legislação estrangeira.
 //  - Nada de promessa de resultado, prazo ou garantia (Provimento 205/2021).
-//  - Não afirmar que todo procedimento se resolve remotamente — a seção
-//    "limites" existe justamente para ser honesta sobre isso.
+//  - Não afirmar que todo procedimento se resolve remotamente.
 
 export const exterior = {
   hero: {
@@ -22,12 +27,23 @@ export const exterior = {
   },
 
   apresentacao: {
-    titulo: "Mesmo à distância, suas questões jurídicas no Brasil continuam existindo",
+    titulo:
+      "Mesmo residindo no exterior, seus vínculos jurídicos com o Brasil permanecem",
     paragrafos: [
-      "Quem muda de país raramente corta os vínculos com o Brasil. Permanecem imóveis, contas, participações em empresas, familiares e, com frequência, procedimentos que ficaram pela metade.",
-      "O tempo costuma agravar essas situações. Um inventário que não começa, um imóvel que segue no nome de quem faleceu, um divórcio que nunca foi formalizado — tudo isso continua produzindo efeitos, mesmo com a pessoa morando a milhares de quilômetros.",
-      "Boa parte dessas demandas pode ser conduzida sem que você precise viajar, desde que a representação seja organizada corretamente. Outras exigem alguma providência presencial ou consular. A diferença entre os dois casos é a primeira coisa que esclarecemos.",
+      "Mudar de país não significa deixar para trás todas as questões jurídicas que envolvem o Brasil. Imóveis, patrimônio, heranças, empresas, contratos e relações familiares continuam exigindo atenção, mesmo quando você está a milhares de quilômetros de distância.",
+      "Inventários que precisam ser conduzidos, imóveis que necessitam de regularização, divórcios e partilhas pendentes, questões patrimoniais e outras demandas podem exigir providências jurídicas no Brasil. Adiar essas soluções pode gerar custos, dificuldades e consequências que se tornam mais complexas com o passar do tempo.",
+      "Com assessoria jurídica adequada, muitas dessas questões podem ser resolvidas sem a necessidade de retornar ao Brasil. Nosso escritório oferece atendimento e acompanhamento jurídico a brasileiros residentes no exterior, conduzindo as demandas perante órgãos, instituições e tribunais brasileiros, conforme as particularidades de cada caso.",
     ],
+    fecho:
+      "Você cuida da sua vida no exterior. Nós cuidamos das suas questões jurídicas no Brasil.",
+  },
+
+  areasHeader: {
+    eyebrow: "Áreas de atuação",
+    titulo:
+      "Soluções jurídicas para quem vive no exterior e mantém interesses no Brasil",
+    subtitulo:
+      "Atendimento jurídico dedicado a brasileiros residentes fora do país, com atuação em questões patrimoniais, familiares e sucessórias regidas pela legislação brasileira.",
   },
 
   /**
@@ -39,7 +55,7 @@ export const exterior = {
       icone: "ScrollText",
       titulo: "Inventários e heranças",
       texto:
-        "Abertura e condução de inventário no Brasil, partilha de bens, regularização de imóveis que seguem em nome de quem faleceu e sobrepartilha de bens encontrados depois. Também o planejamento sucessório de quem tem patrimônio no Brasil e família fora.",
+        "Assessoria jurídica em inventários judiciais e extrajudiciais envolvendo bens deixados no Brasil, mesmo quando os herdeiros residem no exterior. Atuação na partilha de bens, regularização de imóveis, levantamento de patrimônio, sobrepartilha e planejamento sucessório para quem possui bens ou familiares no Brasil.",
       href: "/areas/inventario",
       hrefLabel: "Ver a página de Inventário e Sucessões",
     },
@@ -47,7 +63,7 @@ export const exterior = {
       icone: "HeartHandshake",
       titulo: "Divórcio e Direito de Família",
       texto:
-        "Divórcio de brasileiros quando um dos cônjuges ou ambos residem fora, partilha de bens situados no Brasil, guarda, convivência e alimentos. Também a averbação, no registro civil brasileiro, de decisões que precisam produzir efeito aqui.",
+        "Assessoria em divórcios de brasileiros residentes no exterior, dissolução de união estável e partilha de bens localizados no Brasil. Atuação em questões envolvendo guarda, convivência e pensão alimentícia, além de orientação para reconhecimento, homologação e averbação de decisões estrangeiras, quando necessárias.",
       href: "/areas/direito-de-familia",
       hrefLabel: "Ver a página de Direito de Família",
     },
@@ -55,155 +71,116 @@ export const exterior = {
       icone: "Home",
       titulo: "Imóveis e patrimônio no Brasil",
       texto:
-        "Questões relacionadas a imóveis, contratos e patrimônio localizados no Brasil: regularização documental, pendências de registro, situações de condomínio entre herdeiros e providências necessárias para venda ou transferência.",
+        "Assessoria jurídica para administrar, proteger e regularizar seu patrimônio no Brasil, mesmo à distância. Atuação em regularização documental e registral de imóveis, contratos de compra e venda, transferência de propriedade, questões condominiais, conflitos entre coproprietários e providências necessárias para negociação de bens.",
     },
     {
       icone: "FileSignature",
-      titulo: "Procurações e representação",
+      titulo: "Procurações e representação no Brasil",
       texto:
-        "Orientação sobre o instrumento de representação adequado a cada procedimento, os requisitos de validade no Brasil e o caminho de consularização ou apostilamento conforme o país de residência.",
+        "Orientação e elaboração de procurações e instrumentos de representação para que você possa resolver questões no Brasil sem precisar estar fisicamente presente. Assessoria quanto aos requisitos de validade dos documentos emitidos no exterior, apostilamento, legalização consular e representação perante cartórios, órgãos públicos e instituições, conforme as exigências de cada procedimento.",
     },
   ],
 
-  /**
-   * O diferencial da página. As concorrentes vendem "resolva sem sair de casa";
-   * nenhuma diz o que não dá. Para um público que já desconfia de atendimento
-   * online, a franqueza sobre os limites é o que constrói confiança.
-   */
-  limites: {
-    titulo: "O que costuma ser possível a distância — e o que não é",
-    nota:
-      "O enquadramento acima é geral e indica tendências. Cada procedimento tem exigências próprias, e a análise do caso é o que define o caminho. Uma observação prática: a procuração lavrada em consulado brasileiro é ato de autoridade brasileira e, em regra, dispensa apostilamento e tradução juramentada — o que costuma simplificar bastante o caminho.",
-    possivel: {
-      titulo: "Costuma ser possível sem viajar",
-      itens: [
-        "Acompanhamento de processo judicial já em curso",
-        "Inventário conduzido por procurador devidamente constituído",
-        "Divórcio consensual, quando preenchidos os requisitos legais",
-        "Levantamento de documentos e certidões no Brasil",
-        "Assinatura eletrônica, nos atos em que a legislação admite",
-        "Reuniões por videochamada e acompanhamento por escrito",
-      ],
-    },
-    exige: {
-      titulo: "Costuma exigir providência presencial ou consular",
-      itens: [
-        "Outorga de procuração, em consulado brasileiro ou perante notário local",
-        "Apostilamento, quando o documento vem de notário estrangeiro",
-        "Tradução juramentada de documentos em língua estrangeira",
-        "Atos que a legislação reserva à presença pessoal do interessado",
-        "Situações em que o juízo determina comparecimento",
-      ],
-    },
-  },
-
-  /** Bloco em evidência. A procuração é o que trava a maioria dos casos. */
-  destaqueProcuracao: {
-    eyebrow: "Atenção ao prazo",
-    titulo: "A procuração costuma ser o passo que define o calendário",
-    texto:
-      "No divórcio consensual por escritura pública, a Resolução nº 35/2007 do Conselho Nacional de Justiça exige procuração pública com poderes especiais e prazo de validade de trinta dias. Entre lavrar o documento no consulado e ele chegar ao Brasil, esse prazo pode se esgotar.",
-    itens: [
-      {
-        titulo: "Pelo consulado brasileiro",
-        texto:
-          "É ato de autoridade brasileira. Em regra dispensa apostilamento e tradução juramentada.",
-      },
-      {
-        titulo: "Por notário local",
-        texto:
-          "Costuma exigir apostila, quando o país é signatário da Convenção da Haia, e tradução juramentada.",
-      },
+  /** Chamada logo abaixo dos cards de área, pedida na revisão. */
+  chamadaAreas: {
+    titulo:
+      "Está no exterior e precisa resolver uma questão jurídica no Brasil?",
+    paragrafos: [
+      "Não deixe que a distância dificulte a proteção dos seus direitos e do seu patrimônio.",
+      "Nossa equipe oferece atendimento personalizado, orientação jurídica e acompanhamento das providências necessárias no Brasil, com comunicação clara e suporte em todas as etapas do procedimento.",
     ],
-  },
-
-  /** Documentos que costumam ser pedidos. Mesmo padrão das páginas de área. */
-  documentos: {
-    titulo: "Documentos que costumam ser necessários",
-    nota:
-      "Você não precisa reunir tudo antes do primeiro contato. Um relato inicial já permite orientar os primeiros passos.",
-    itens: [
-      "Documento de identidade brasileiro, mesmo que vencido",
-      "CPF",
-      "Comprovante de residência no país onde mora",
-      "Certidão de casamento, nos casos de família",
-      "Certidão de óbito, nos casos de inventário",
-      "Documentos dos bens situados no Brasil",
-      "Procuração, quando já houver sido outorgada",
-    ],
-  },
-
-  ctaFinal: {
-    titulo: "A distância não precisa ser o que trava a sua situação no Brasil",
-    texto:
-      "Conte brevemente o que precisa resolver. A equipe retorna orientando sobre os próximos passos e sobre o que pode ser conduzido sem viagem.",
+    fecho: "Fale com nossa equipe e explique sua situação.",
     ctaLabel: "Falar com o escritório",
+    microcopy: "Atendimento on-line para brasileiros residentes no exterior.",
+  },
+
+  limites: {
+    titulo: "O que pode ser resolvido à distância",
+    subtitulo: "O que geralmente pode ser resolvido sem viajar",
+    itens: [
+      "Acompanhamento de processos judiciais em andamento",
+      "Condução de inventários por advogado ou procurador devidamente constituído, observados os requisitos legais",
+      "Divórcios consensuais, quando atendidos os requisitos legais",
+      "Solicitação e obtenção de documentos e certidões no Brasil",
+      "Assinatura eletrônica de documentos, quando juridicamente admitida",
+      "Reuniões, consultas e acompanhamento jurídico por videoconferência e meios digitais",
+    ],
+    nota:
+      "As possibilidades de atendimento à distância variam conforme a natureza do procedimento e as exigências legais de cada caso. Por isso, antes de iniciar qualquer providência, nossa equipe analisa a situação, identifica os documentos necessários e orienta sobre os procedimentos que podem ser realizados remotamente e aqueles que eventualmente exigem comparecimento presencial.",
   },
 
   etapas: [
     {
       titulo: "Contato inicial",
       texto:
-        "Você descreve a situação por WhatsApp, e-mail ou formulário. Não é preciso reunir documentos nem conhecer termos jurídicos nesse momento.",
+        "Você apresenta sua situação por WhatsApp. Não é necessário reunir todos os documentos ou conhecer os procedimentos jurídicos neste primeiro momento.",
     },
     {
       titulo: "Análise da situação",
       texto:
-        "O escritório avalia as informações, verifica o que pode ser conduzido a distância e orienta sobre os encaminhamentos possíveis e os documentos envolvidos.",
+        "Nossa equipe avalia as informações apresentadas, identifica as particularidades do caso e verifica quais providências podem ser adotadas no Brasil, inclusive aquelas que podem ser realizadas sem a sua presença física.",
     },
     {
-      titulo: "Acompanhamento jurídico",
+      titulo: "Contratação e organização dos documentos",
       texto:
-        "Conforme a natureza da demanda e a contratação dos serviços, o escritório realiza os procedimentos cabíveis e mantém a comunicação sobre o andamento.",
+        "Após a definição dos serviços, formalizamos a contratação e orientamos sobre os documentos necessários, procurações e demais providências para dar início à atuação jurídica.",
+    },
+    {
+      titulo: "Atuação e acompanhamento jurídico",
+      texto:
+        "Conduzimos as medidas judiciais ou extrajudiciais contratadas no Brasil, acompanhando cada etapa e mantendo você informado sobre o andamento, as providências realizadas e os próximos passos.",
     },
   ],
+
+  sobre: {
+    paragrafos: [
+      "Com sede física em Juiz de Fora, Minas Gerais, o escritório Flávia Machado Advogados Associados possui mais de 30 anos de experiência na advocacia, com atuação em diferentes áreas do Direito e acompanhamento de demandas em todo o território nacional.",
+      "Nossa equipe oferece assessoria jurídica a brasileiros residentes no exterior que precisam resolver questões patrimoniais, familiares, sucessórias e outras demandas submetidas à legislação brasileira.",
+      "Aliamos experiência, atendimento personalizado e acompanhamento próximo de cada caso, com comunicação clara e atuação responsável em todas as etapas do trabalho.",
+    ],
+    fecho:
+      "Mesmo a milhares de quilômetros de distância, você pode contar com uma equipe jurídica no Brasil para cuidar dos seus interesses.",
+  },
 
   faqs: [
     {
-      q: "Posso contratar um advogado no Brasil morando no exterior?",
-      a: "Sim. A residência fora do país não impede a contratação de advogado inscrito na OAB para atuar em demandas brasileiras. O que costuma ser necessário é organizar a representação, normalmente por procuração, para que o profissional possa praticar os atos em seu nome.",
+      q: "Posso contratar um advogado no Brasil mesmo morando no exterior?",
+      a: "Sim. Você pode contratar um advogado regularmente inscrito na OAB para representar seus interesses em questões jurídicas no Brasil, mesmo residindo em outro país. O atendimento, a orientação e o acompanhamento podem ser realizados por meios digitais, e a representação será formalizada conforme as exigências de cada procedimento.",
     },
     {
-      q: "É possível realizar um inventário no Brasil residindo em outro país?",
-      a: "Em muitos casos, sim. O herdeiro que reside fora pode ser representado por procurador constituído para o ato. A viabilidade e a modalidade — judicial ou em cartório — dependem do consenso entre os herdeiros, da composição do patrimônio e do cumprimento dos requisitos legais, que precisam ser analisados caso a caso.",
+      q: "Quais questões jurídicas posso resolver com o escritório estando no exterior?",
+      a: "O escritório atua em demandas relacionadas à legislação brasileira, especialmente inventários e heranças, divórcios e questões de Direito de Família, regularização de imóveis, questões patrimoniais, contratos e representação perante órgãos e instituições no Brasil. Cada situação é analisada individualmente para identificar as medidas jurídicas adequadas.",
     },
     {
-      q: "Como funciona um divórcio no Brasil para quem mora fora?",
-      a: "O divórcio de brasileiros pode ser processado no Brasil ainda que um ou ambos os cônjuges residam no exterior. Havendo consenso e preenchidos os requisitos legais, pode ser possível a via extrajudicial; havendo divergência, o caminho é judicial. A representação por procuração costuma viabilizar o procedimento sem viagem.",
+      q: "Preciso viajar ao Brasil para resolver minha questão jurídica?",
+      a: "Não necessariamente. Muitos procedimentos judiciais e extrajudiciais podem ser conduzidos por advogado constituído, sem a necessidade de comparecimento pessoal do cliente. Em algumas situações, porém, pode ser necessário emitir uma procuração, apresentar documentos específicos ou cumprir alguma formalidade presencial. Nossa equipe orienta sobre essas exigências desde o início.",
     },
     {
-      q: "Preciso viajar ao Brasil para resolver questões jurídicas?",
-      a: "Nem sempre. Boa parte dos procedimentos pode ser conduzida por representação. A outorga da procuração, porém, costuma exigir uma providência presencial, e existem dois caminhos com exigências diferentes: lavrada em consulado brasileiro, é ato de autoridade brasileira e em regra dispensa apostilamento e tradução; lavrada perante notário local, costuma depender de apostila, quando o país é signatário da Convenção da Haia, e de tradução juramentada. A análise inicial indica qual caminho se aplica ao seu caso.",
+      q: "É possível realizar um inventário no Brasil se os herdeiros moram no exterior?",
+      a: "Sim. A residência dos herdeiros em outro país não impede, por si só, a realização do inventário no Brasil. Dependendo das características do caso e do cumprimento dos requisitos legais, o procedimento poderá ser judicial ou extrajudicial. No inventário em cartório, herdeiros capazes podem ser representados por procuração pública com poderes especiais. A modalidade adequada depende da composição do patrimônio, da situação dos herdeiros e das particularidades da sucessão.",
     },
     {
-      q: "Como funciona o atendimento jurídico online?",
-      a: "O primeiro contato acontece por WhatsApp, e-mail ou formulário. As conversas podem ser feitas por videochamada, em horário combinado considerando o fuso de onde você está. O acompanhamento do andamento é feito por escrito, pelos canais ajustados com você.",
+      q: "Como funciona o divórcio no Brasil para quem mora no exterior?",
+      a: "O divórcio pode ser realizado no Brasil mesmo quando um ou ambos os cônjuges residem fora do país. Havendo consenso e preenchidos os requisitos legais, poderá ser realizado por escritura pública em cartório, inclusive mediante representação por procuração pública com poderes especiais. Quando existe divergência entre os cônjuges, o procedimento deverá ser conduzido judicialmente. A análise considera também questões envolvendo filhos, guarda, convivência, alimentos e partilha de bens.",
     },
     {
-      q: "A procuração tem prazo de validade?",
-      a: "Depende do procedimento. No divórcio consensual por escritura pública, a Resolução nº 35/2007 do Conselho Nacional de Justiça exige procuração pública com poderes especiais e prazo de validade de trinta dias. Esse ponto merece atenção de quem mora fora: entre lavrar a procuração no consulado e o documento chegar ao Brasil, o prazo pode se esgotar. Por isso o momento de outorgar a procuração costuma ser combinado junto com o andamento do procedimento.",
+      q: "Quais documentos preciso apresentar para iniciar o atendimento?",
+      a: "Os documentos variam conforme a demanda. Em uma análise inicial, podem ser solicitados documento de identificação, CPF, comprovante de residência no exterior, certidões de nascimento, casamento ou óbito, documentos dos bens situados no Brasil, procurações existentes e informações sobre processos em andamento. Não é necessário reunir toda a documentação antes do primeiro contato. Nossa equipe orientará sobre o que realmente será necessário para o seu caso.",
     },
     {
-      q: "Posso nomear um representante no Brasil por procuração?",
-      a: "Sim, e é o caminho mais comum para quem reside fora. A procuração precisa conter os poderes adequados ao procedimento pretendido e observar os requisitos de forma exigidos no Brasil. O tipo de instrumento e a necessidade de consularização ou apostilamento variam conforme o ato e o país de residência.",
-    },
-    {
-      q: "O escritório orienta sobre a legislação do país onde eu moro?",
-      a: "Não. A atuação do escritório é no ordenamento jurídico brasileiro — demandas que tramitam no Brasil ou que produzem efeitos aqui. Questões regidas pela legislação do país onde você reside devem ser tratadas por profissional habilitado naquela jurisdição.",
-    },
-    {
-      q: "Como funciona a comunicação com o escritório?",
-      a: "Por WhatsApp, e-mail e videochamada, conforme a sua preferência. O escritório funciona em horário comercial de Brasília, e as reuniões são agendadas considerando a diferença de fuso. Mensagens recebidas fora do expediente são respondidas no dia útil seguinte.",
+      q: "Como funciona o atendimento e a comunicação com o escritório?",
+      a: "O primeiro contato pode ser realizado por WhatsApp ou videoconferência. As reuniões são agendadas considerando, sempre que possível, a diferença de fuso horário entre o Brasil e o país de residência do cliente. Durante a condução da demanda, mantemos a comunicação pelos canais acordados, com informações sobre providências realizadas, movimentações relevantes e próximos passos.",
     },
   ],
 
-  /** Assuntos do formulário. Espelham as áreas acima. */
-  assuntos: [
-    "Inventário ou herança no Brasil",
-    "Divórcio ou Direito de Família",
-    "Imóvel ou patrimônio no Brasil",
-    "Procuração ou representação",
-    "Outro assunto",
-    "Ainda não sei dizer",
-  ],
+  contato: {
+    eyebrow: "Entre em contato",
+    titulo: "Tem uma questão jurídica no Brasil? Estamos aqui para ajudar",
+    paragrafos: [
+      "Morar no exterior não precisa ser um obstáculo para resolver suas questões jurídicas no Brasil.",
+      "Conte à nossa equipe o que você precisa resolver. Vamos analisar sua situação e orientar sobre as possibilidades, os procedimentos necessários e os próximos passos.",
+    ],
+    fecho:
+      "Atendimento jurídico on-line para brasileiros residentes no exterior.",
+  },
 } as const;

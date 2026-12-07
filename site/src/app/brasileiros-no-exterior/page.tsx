@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Check,
-  Minus,
   ArrowRight,
   Mail,
   MapPin,
@@ -12,7 +11,6 @@ import {
   HeartHandshake,
   Home,
   FileSignature,
-  AlertCircle,
 } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema, breadcrumbSchema, legalServiceSchema } from "@/lib/schema";
@@ -27,8 +25,6 @@ import { HowItWorksSteps } from "@/components/ui/HowItWorksSteps";
 import { TeamCard } from "@/components/ui/TeamCard";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { TrustStrip } from "@/components/ui/TrustStrip";
-import { CTABand } from "@/components/ui/CTABand";
-import { DocumentChecklist } from "@/components/ui/DocumentChecklist";
 import { LeadFormExterior } from "@/components/forms/LeadFormExterior";
 
 const AREA = "brasileiros-no-exterior";
@@ -53,13 +49,14 @@ export default function BrasileirosNoExteriorPage() {
   const {
     hero,
     apresentacao,
+    areasHeader,
     areas,
+    chamadaAreas,
     limites,
-    destaqueProcuracao,
-    documentos,
-    ctaFinal,
     etapas,
+    sobre,
     faqs,
+    contato,
   } = exterior;
 
   // Mapa de ícones: o conteúdo guarda o nome, o layout resolve o componente.
@@ -151,16 +148,19 @@ export default function BrasileirosNoExteriorPage() {
               <p key={p.slice(0, 30)}>{p}</p>
             ))}
           </div>
+          <p className="mt-8 border-l-2 border-brand-gold pl-5 font-serif text-xl leading-snug text-navy text-balance sm:text-2xl">
+            {apresentacao.fecho}
+          </p>
         </div>
       </section>
 
-      {/* ÁREAS — lista editorial numerada, não grade de cards */}
+      {/* ÁREAS */}
       <section id="areas" className="section bg-soft">
         <div className="container-site">
           <SectionHeader
-            eyebrow="Áreas de atuação"
-            title="Em que o escritório pode ajudar"
-            subtitle="Demandas relacionadas à legislação brasileira, conduzidas a partir de Juiz de Fora."
+            eyebrow={areasHeader.eyebrow}
+            title={areasHeader.titulo}
+            subtitle={areasHeader.subtitulo}
           />
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
             {areas.map((area) => {
@@ -193,71 +193,57 @@ export default function BrasileirosNoExteriorPage() {
               );
             })}
           </div>
+
+          {/* Chamada logo abaixo dos cards, pedida na revisão */}
+          <div className="mx-auto mt-10 max-w-3xl rounded-card border border-line bg-white p-8 text-center shadow-card sm:p-10">
+            <h3 className="font-serif text-2xl leading-tight text-navy text-balance sm:text-[1.75rem]">
+              {chamadaAreas.titulo}
+            </h3>
+            <div className="gold-rule mx-auto mt-5" />
+            <div className="mt-6 space-y-4 leading-relaxed text-muted">
+              {chamadaAreas.paragrafos.map((p) => (
+                <p key={p.slice(0, 30)}>{p}</p>
+              ))}
+            </div>
+            <p className="mt-6 font-semibold text-navy">{chamadaAreas.fecho}</p>
+            <div className="mt-6 flex justify-center">
+              <WhatsAppButton
+                context={AREA}
+                label={chamadaAreas.ctaLabel}
+                ctaPosition="apos_areas"
+                practiceArea={AREA}
+                pageType={PAGE_TYPE}
+              />
+            </div>
+            <p className="mt-4 text-sm text-muted">{chamadaAreas.microcopy}</p>
+          </div>
         </div>
       </section>
 
-      {/* LIMITES — o que dá e o que não dá a distância */}
+      {/* O QUE DÁ PARA RESOLVER A DISTÂNCIA */}
       <section className="section">
         <div className="container-site">
-          <SectionHeader eyebrow="Atendimento a distância" title={limites.titulo} />
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            <div className="rounded-card border border-line bg-white p-7 shadow-card">
-              <h3 className="font-serif text-xl text-navy">
-                {limites.possivel.titulo}
-              </h3>
-              <ul className="mt-5 flex flex-col gap-3">
-                {limites.possivel.itens.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-muted">
-                    <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-whatsapp"
-                      aria-hidden
-                    />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-card border border-line bg-soft p-7">
-              <h3 className="font-serif text-xl text-navy">{limites.exige.titulo}</h3>
-              <ul className="mt-5 flex flex-col gap-3">
-                {limites.exige.itens.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-muted">
-                    <Minus className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <SectionHeader
+            eyebrow="Atendimento a distância"
+            title={limites.titulo}
+            subtitle={limites.subtitulo}
+          />
+          <div className="mx-auto max-w-3xl rounded-card border border-line bg-white p-7 shadow-card sm:p-9">
+            <ul className="flex flex-col gap-4">
+              {limites.itens.map((item) => (
+                <li key={item} className="flex items-start gap-3.5 text-muted">
+                  <Check
+                    className="mt-1 h-4 w-4 shrink-0 text-whatsapp"
+                    aria-hidden
+                  />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-muted">
             {limites.nota}
           </p>
-        </div>
-      </section>
-
-      {/* PROCURAÇÃO — o passo que define o calendário de quem mora fora */}
-      <section className="section bg-succession-soft">
-        <div className="container-site mx-auto max-w-4xl">
-          <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
-            <AlertCircle className="h-4 w-4" aria-hidden />
-            {destaqueProcuracao.eyebrow}
-          </p>
-          <h2 className="mt-4 text-3xl sm:text-4xl">
-            {destaqueProcuracao.titulo}
-          </h2>
-          <div className="gold-rule mt-5" />
-          <p className="lede mt-5">{destaqueProcuracao.texto}</p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {destaqueProcuracao.itens.map((item) => (
-              <div
-                key={item.titulo}
-                className="rounded-card border border-line bg-white p-6"
-              >
-                <h3 className="font-serif text-lg text-navy">{item.titulo}</h3>
-                <p className="mt-2.5 leading-relaxed text-muted">{item.texto}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -273,26 +259,20 @@ export default function BrasileirosNoExteriorPage() {
         </div>
       </section>
 
-      {/* DOCUMENTOS */}
-      <section className="section">
-        <div className="container-site">
-          <DocumentChecklist
-            title={documentos.titulo}
-            items={[...documentos.itens]}
-            note={documentos.nota}
-          />
-        </div>
-      </section>
-
       {/* SOBRE O ESCRITÓRIO */}
       <section className="section">
         <div className="container-site">
-          <SectionHeader
-            eyebrow="Sobre o escritório"
-            title={site.name}
-            subtitle="Banca sediada em Juiz de Fora, Minas Gerais, com atuação em demandas da legislação brasileira e atendimento presencial e a distância."
-          />
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+          <SectionHeader eyebrow="Sobre o escritório" title={site.name} />
+          <div className="mx-auto max-w-3xl space-y-5 leading-relaxed text-muted">
+            {sobre.paragrafos.map((p) => (
+              <p key={p.slice(0, 30)}>{p}</p>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-3xl border-l-2 border-brand-gold pl-5 font-serif text-xl leading-snug text-navy text-balance">
+            {sobre.fecho}
+          </p>
+
+          <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
             {team.map((t) => (
               <TeamCard key={t.oab} {...t} />
             ))}
@@ -323,61 +303,51 @@ export default function BrasileirosNoExteriorPage() {
         </div>
       </section>
 
-      {/* CONTATO */}
+      {/* CONTATO — WhatsApp é o caminho principal; o formulário fica recolhido */}
       <section id="contato" className="section">
-        <div className="container-site grid items-start gap-10 lg:grid-cols-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
-              Contato
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl">
-              Entre em contato com o escritório
-            </h2>
-            <div className="gold-rule mt-5" />
-            <p className="lede mt-5">
-              Conte brevemente o que precisa resolver no Brasil. A equipe retorna
-              orientando sobre os próximos passos e sobre o que pode ser conduzido
-              a distância.
-            </p>
+        <div className="container-site mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
+            {contato.eyebrow}
+          </p>
+          <h2 className="mt-3 text-3xl sm:text-4xl">{contato.titulo}</h2>
+          <div className="gold-rule mx-auto mt-5" />
+          <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-muted">
+            {contato.paragrafos.map((p) => (
+              <p key={p.slice(0, 30)}>{p}</p>
+            ))}
+          </div>
+          <p className="mt-6 font-semibold text-navy">{contato.fecho}</p>
 
-            <div className="mt-8 flex flex-col gap-4">
-              <WhatsAppButton
-                context={AREA}
-                label="Falar pelo WhatsApp"
-                ctaPosition="contato"
-                practiceArea={AREA}
+          <div className="mt-9 flex justify-center">
+            <WhatsAppButton
+              context={AREA}
+              label="Falar pelo WhatsApp"
+              ctaPosition="contato"
+              practiceArea={AREA}
+              pageType={PAGE_TYPE}
+            />
+          </div>
+
+          <div className="mt-7 flex flex-col items-center gap-3">
+            <p className="flex items-center gap-2.5 text-muted">
+              <Mail className="h-4 w-4 shrink-0 text-brand-gold" aria-hidden />
+              <EmailLink
+                email={site.email}
+                ctaPosition="contato_exterior"
                 pageType={PAGE_TYPE}
-                className="w-full sm:w-auto"
+                className="text-navy underline decoration-brand-gold underline-offset-4"
               />
-              <p className="flex items-center gap-2.5 text-muted">
-                <Mail className="h-4 w-4 shrink-0 text-brand-gold" aria-hidden />
-                <EmailLink
-                  email={site.email}
-                  ctaPosition="contato_exterior"
-                  pageType={PAGE_TYPE}
-                  className="text-navy underline decoration-brand-gold underline-offset-4"
-                />
-              </p>
-              <p className="flex items-start gap-2.5 text-sm text-muted">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-gold" aria-hidden />
-                {site.hours}, horário de Brasília. Mensagens recebidas fora do
-                expediente são respondidas no dia útil seguinte.
-              </p>
-            </div>
+            </p>
+            <p className="flex items-start gap-2.5 text-sm text-muted">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-gold" aria-hidden />
+              {site.hours}, horário de Brasília. Mensagens recebidas fora do
+              expediente são respondidas no dia útil seguinte.
+            </p>
           </div>
 
           <LeadFormExterior />
         </div>
       </section>
-
-      <CTABand
-        title={ctaFinal.titulo}
-        text={ctaFinal.texto}
-        context={AREA}
-        practiceArea={AREA}
-        pageType={PAGE_TYPE}
-        ctaLabel={ctaFinal.ctaLabel}
-      />
     </>
   );
 }

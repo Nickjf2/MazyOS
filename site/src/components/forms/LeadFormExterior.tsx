@@ -1,28 +1,40 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2, MessageCircle, PenLine } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/tracking";
 import { site } from "@/lib/site";
-import { exterior } from "@/content/exterior";
 
 // Formulário da landing de brasileiros no exterior.
 //
-// Difere do LeadForm das outras landings em dois pontos que importam para este
-// público: coleta país de residência e e-mail. E-mail porque o fuso costuma
-// impedir resposta imediata por WhatsApp, e país porque orienta o caminho de
-// consularização, que muda conforme a jurisdição.
+// Fica recolhido atrás de um link discreto: na revisão de 07/12/2026 o
+// escritório definiu o WhatsApp como caminho principal, por ser mais rápido e
+// mais confortável para quem procura. O formulário continua existindo porque
+// nem todo mundo quer começar por mensagem — quem está em fuso muito diferente
+// costuma preferir deixar o caso por escrito e ser respondido depois. É também
+// o que mantém o lead registrado na planilha e a conversão do Ads medida.
+//
+// Pede só o mínimo para o retorno: nome, país e WhatsApp. O país importa
+// porque orienta o caminho de consularização, que muda conforme a jurisdição.
 
 const inputCls =
   "w-full rounded-xl border border-line bg-white px-4 py-3 text-ink outline-none transition-colors focus:border-navy";
 const labelCls = "mb-1.5 block text-sm font-medium text-navy";
 
 export function LeadFormExterior() {
+  const [aberto, setAberto] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const inicioRegistrado = useRef(false);
+
+  // Uma vez por carregamento, venha pelo clique de abrir ou pelo foco em campo.
+  function registrarInicio() {
+    if (inicioRegistrado.current) return;
+    inicioRegistrado.current = true;
+    trackEvent("form_start", { page_type: "landing_page" });
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,17 +44,10 @@ export function LeadFormExterior() {
     const campo = (k: string) => String(d.get(k) ?? "").trim();
     const nome = campo("nome");
     const pais = campo("pais");
-    const email = campo("email");
     const whatsapp = campo("whatsapp");
 
-    if (!nome || !pais || !email || !whatsapp) {
-      setErro(
-        "Preencha nome, país, e-mail e WhatsApp para que possamos retornar.",
-      );
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setErro("Confira o e-mail informado.");
+    if (!nome || !pais || !whatsapp) {
+      setErro("Preencha nome, país e WhatsApp para que possamos retornar.");
       return;
     }
 
@@ -54,9 +59,7 @@ export function LeadFormExterior() {
         body: JSON.stringify({
           nome,
           pais,
-          email,
           whatsapp,
-          area: campo("assunto"),
           mensagem: campo("mensagem"),
           origem: "lp/brasileiros-no-exterior",
           website: campo("website"),
@@ -71,7 +74,7 @@ export function LeadFormExterior() {
       setEnviado(true);
     } catch {
       setErro(
-        "Não foi possível enviar agora. Você pode falar direto pelo WhatsApp abaixo.",
+        "Não foi possível enviar agora. Você pode falar direto pelo WhatsApp acima.",
       );
     } finally {
       setEnviando(false);
@@ -80,14 +83,14 @@ export function LeadFormExterior() {
 
   if (enviado) {
     return (
-      <div className="rounded-card border border-line bg-white p-8 text-center shadow-card">
+      <div className="mx-auto mt-10 max-w-xl rounded-card border border-line bg-white p-8 text-center shadow-card">
         <CheckCircle2 className="mx-auto h-12 w-12 text-whatsapp" aria-hidden />
         <h3 className="mt-4 font-serif text-2xl text-navy">
           Recebemos seu contato
         </h3>
         <p className="mt-2 leading-relaxed text-muted">
-          A equipe vai responder pelo e-mail ou WhatsApp informado, em horário
-          comercial de Brasília. Se preferir falar agora, use o botão abaixo.
+          A equipe vai responder pelo WhatsApp informado, em horário comercial de
+          Brasília. Se preferir falar agora, use o botão abaixo.
         </p>
         <a
           href={whatsappLink("brasileiros-no-exterior")}
@@ -109,19 +112,39 @@ export function LeadFormExterior() {
     );
   }
 
+  if (!aberto) {
+    return (
+      <button
+        type="button"
+        aria-expanded={false}
+        aria-controls="form-exterior"
+        onClick={() => {
+          setAberto(true);
+          registrarInicio();
+        }}
+        className="mx-auto mt-8 flex items-center gap-2 text-sm text-muted underline decoration-line underline-offset-4 transition-colors hover:text-navy hover:decoration-brand-gold"
+      >
+        <PenLine className="h-4 w-4 shrink-0" aria-hidden />
+        Prefiro escrever e ser respondido depois
+      </button>
+    );
+  }
+
   return (
     <form
+      id="form-exterior"
       onSubmit={onSubmit}
-      onFocus={() => {
-        if (inicioRegistrado.current) return;
-        inicioRegistrado.current = true;
-        trackEvent("form_start", { page_type: "landing_page" });
-      }}
-      className="rounded-card border border-line bg-white p-6 shadow-card sm:p-8"
+      onFocus={registrarInicio}
+      className="mx-auto mt-8 max-w-xl rounded-card border border-line bg-white p-6 text-left shadow-card sm:p-8"
       noValidate
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
+      <p className="text-sm leading-relaxed text-muted">
+        Deixe seus dados e um resumo do que precisa resolver. A equipe retorna em
+        horário comercial de Brasília.
+      </p>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <div className="sm:col-span-2">
           <label htmlFor="ex-nome" className={labelCls}>
             Nome completo
           </label>
@@ -140,19 +163,6 @@ export function LeadFormExterior() {
           />
         </div>
         <div>
-          <label htmlFor="ex-email" className={labelCls}>
-            E-mail
-          </label>
-          <input
-            id="ex-email"
-            name="email"
-            type="email"
-            inputMode="email"
-            className={inputCls}
-            autoComplete="email"
-          />
-        </div>
-        <div>
           <label htmlFor="ex-whatsapp" className={labelCls}>
             WhatsApp com código do país
           </label>
@@ -168,24 +178,9 @@ export function LeadFormExterior() {
       </div>
 
       <div className="mt-5">
-        <label htmlFor="ex-assunto" className={labelCls}>
-          Assunto
-        </label>
-        <select id="ex-assunto" name="assunto" className={inputCls} defaultValue="">
-          <option value="" disabled>
-            Selecione
-          </option>
-          {exterior.assuntos.map((a) => (
-            <option key={a} value={a}>
-              {a}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="mt-5">
         <label htmlFor="ex-mensagem" className={labelCls}>
-          Descreva brevemente sua situação
+          Descreva brevemente sua situação{" "}
+          <span className="font-normal text-muted">(opcional)</span>
         </label>
         <textarea
           id="ex-mensagem"
